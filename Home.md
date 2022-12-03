@@ -20,19 +20,19 @@ classDiagram
     Telephone <|-- Samsung
     Telephone : -String modele
     Telephone : -String systeme
-    Telephone: +getModele()
-    Telephone: +getSysteme()
+    Telephone: +getModele()String
+    Telephone: +getSysteme()String
     class iPhone{
         +String modele
         +String systeme
-        +getModume()
-        +getSysteme()
+        +getModele()String
+        +getSysteme()String
     }
    class Samsung{
         +String modele
         +String systeme
-        +getModume()
-        +getSysteme()
+        +getModele()String
+        +getSysteme()String
     }
 
     class TelephoneAbstractFactory {
@@ -42,20 +42,20 @@ classDiagram
     
     TelephoneAbstractFactory <|-- SamsungFactory
     TelephoneAbstractFactory <|-- iPhoneFactory
-    Telephone: +createTelephone()
+    Telephone: +toString()String
     class SamsungFactory{
         +String modele
         +String systeme
-        +createTelephone()
+        +createTelephone()Telephone
     }
    class iPhoneFactory{
         +String modele
         +String systeme
-        +createTelephone()
+        +createTelephone()Telephone
     }
     
     class TelephoneFactory{
-        +createTelephone(TelephoneAbstractFactory)
+        +createTelephone(TelephoneAbstractFactory)$Telephone
     }
 ```
 
