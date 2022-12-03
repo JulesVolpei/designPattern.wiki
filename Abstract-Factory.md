@@ -2,7 +2,7 @@
 
 ### *Qu'est-ce que c'est au juste ?*
 
-Très bonne question, pour commencer, l'abstract factory est une dérivée d'un autre design pattern : La Factory *(ou la fabrique:baguette_bread:)*. Une factory est un design pattern qui va séparer la création d'un objet de sa classe mère ainsi que de son utilisation. L'abstract factory reprend le même principe sauf que cette fois-ci nous allons considérer un **ensemble de de fabrique**. L'abstract factory permet donc plusieurs objets de plusieurs classes mères (là où la factory en permettait que d'instancier plusieurs objets **d'une même classe mère**).
+Très bonne question, pour commencer, l'abstract factory est une dérivée d'un autre design pattern : La Factory *(ou la fabrique:baguette_bread:)*. C'est également un design pattern qui fait parti de la famille des constructeurs. Une factory est un design pattern qui va séparer la création d'un objet de sa classe mère ainsi que de son utilisation. L'abstract factory reprend le même principe sauf que cette fois-ci nous allons considérer un **ensemble de de fabrique**. L'abstract factory permet donc plusieurs objets de plusieurs classes mères (là où la factory en permettait que d'instancier plusieurs objets **d'une même classe mère**).
 
 ### À quoi ça sert une "Abstract Factory" ?
 
@@ -14,7 +14,10 @@ Cela permet aussi d'éviter la redondance dans la programmation. Côté client, 
 
 Nous allons prendre en exemple le code présent dans [ce dépôt](https://github.com/JulesVolpei/designPattern/tree/main/DesignedPattern/src/AbstractFactory).
 
-Nous avons donc pour commencer trois classes : une classe abstraite ```Telephone``` ainsi que deux classes ```Samsung``` et ```IPhone``` qui héritent de notre première classe.
+Imaginons que dans un monde fictif, il existe deux grandes marques de téléphones que l'on va nommer ```IPhone``` et ```Samsung``` et un client veut se procurer un téléphone de chaque marque. Ces derniers commercialisent leurs téléphones dans deux couleurs différentes : Rouge et noir. Mais le client veut un téléphone Samsung et IPhone du même coloris. De plus, par manque de variété, plusieurs coloris sont susceptibles d'arriver par la suite et restructurer le code à chaque ajout de couleur n'est pas envisageable. 
+
+Nous allons évidemment résoudre ce problème à l'aide d'une **fabrique abstraite**. On commence donc par crée une classe abstraite ```Telephone``` et les deux classes abstraites qui vont hériter de ```Telephone```.
+
 
 ```java
 public abstract class Telephone {
@@ -22,19 +25,57 @@ public abstract class Telephone {
     public abstract String getModele();
     public abstract String getSysteme();
 
+    public abstract String getCouleur();
+
     @Override
     public String toString() {
-        return "Modèle = " + this.getModele() + ", système = " + this.getSysteme();
+        return "Modèle = " + this.getModele() + ", système = " + this.getSysteme() + ", couleur = " + this.getCouleur();
     }
 }
 ```
 
 ```java
-public class Samsung extends Telephone {
+public abstract class Samsung extends Telephone {
     private String modele;
     private String systeme;
 
-    public Samsung(String modele, String systeme) {
+    private String couleur;
+    @Override
+    public abstract String getModele();
+
+    @Override
+    public abstract String getSysteme();
+
+    @Override
+    public abstract String getCouleur();
+}
+```
+```java
+public abstract class iPhone extends Telephone{
+    private String modele;
+    private String systeme;
+
+    private String couleur;
+
+    @Override
+    public abstract String getModele();
+
+    @Override
+    public abstract String getSysteme();
+
+    @Override
+    public abstract String getCouleur();
+}
+```
+
+Ensuite, Il nous faut créer ensuite les classes des objets concrets, c'est-à-dire nos téléphones de couleurs.
+
+```java
+public class iPhoneRouge extends iPhone{
+    private String modele;
+    private String systeme;
+    private String couleur = "Rouge";
+    public iPhoneRouge(String modele, String systeme) {
         this.modele = modele;
         this.systeme = systeme;
     }
@@ -48,14 +89,17 @@ public class Samsung extends Telephone {
     public String getSysteme() {
         return systeme;
     }
+    @Override
+    public String getCouleur() {
+        return couleur;
+    }
 }
-```
-```java
-public class iPhone extends Telephone{
+
+public class iPhoneNoir extends iPhone{
     private String modele;
     private String systeme;
-
-    public iPhone(String modele, String systeme) {
+    private String couleur = "Noir";
+    public iPhoneNoir(String modele, String systeme) {
         this.modele = modele;
         this.systeme = systeme;
     }
@@ -69,10 +113,64 @@ public class iPhone extends Telephone{
     public String getSysteme() {
         return systeme;
     }
+    @Override
+    public String getCouleur() {
+        return couleur;
+    }
 }
 ```
 
-Ensuite, nous allons créer notre fabrique abstraite qui est une interface avec une seule méthode : un constructeur pour notre classe mère.
+```java
+public class SamsungRouge extends Samsung{
+    private String couleur = "Rouge";
+    private String modele;
+    private String systeme;
+
+    public SamsungRouge(String modele, String systeme) {
+        this.modele = modele;
+        this.systeme = systeme;
+    }
+
+    @Override
+    public String getModele() {
+        return modele;
+    }
+
+    @Override
+    public String getSysteme() {
+        return systeme;
+    }
+    @Override
+    public String getCouleur() {
+        return couleur;
+    }
+}
+
+public class SamsungNoir extends Samsung{
+    private String couleur = "Noir";
+    private String modele;
+    private String systeme;
+    public SamsungNoir(String modele, String systeme) {
+        this.modele = modele;
+        this.systeme = systeme;
+    }
+
+    @Override
+    public String getModele() {
+        return modele;
+    }
+
+    @Override
+    public String getSysteme() {
+        return systeme;
+    }
+
+    @Override
+    public String getCouleur() {
+        return couleur;
+    }
+}
+```
 
 ```java
 public interface TelephoneAbstractFactory {
