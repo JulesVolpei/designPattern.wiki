@@ -262,43 +262,94 @@ classDiagram
         <<abstract>>
         -String modele
         -String systeme
+        -String couleur
         +getModele()String
         +getSysteme()String
+        +getCouleur()String
         +toString()String
     }
     class iPhone{
+        <<abstract>>
         -String modele
         -String systeme
+        -String couleur
         +getModele()String
+        +getCouleur()String
         +getSysteme()String
     }
    class Samsung{
+        <<abstract>>
         -String modele
         -String systeme
+        -String couleur
         +getModele()String
+        +getCouleur()String
         +getSysteme()String
     }
 
     class TelephoneAbstractFactory {
         <<interface>>
+        createTelephoneNoir()Telephone
+        createTelephoneRouge()Telephone
     }
 
     class SamsungFactory{
         -String modele
         -String systeme
-        +createTelephone()Telephone
+        +createTelephoneRouge()SamsungRouge
+        +createTelephoneNoir()SamsungNoir
     }
    class iPhoneFactory{
         -String modele
         -String systeme
-        +createTelephone()Telephone
+        +createTelephoneRouge()iPhoneRouge
+        +createTelephoneNoir()iPhoneNoir
     }
     
     class TelephoneFactory{
-        +createTelephone(TelephoneAbstractFactory)$Telephone
+        +createTelephoneNoir(TelephoneAbstractFactory)$Telephone
+        +createTelephoneRouge(TelephoneAbstractFactory)$Telephone
     }
+    class iPhoneRouge {
+        -String modele
+        -String systeme
+        -String couleur = "Rouge"
+        +getModele()String
+        +getCouleur()String
+        +getSysteme()String
+    }
+    class iPhoneNoir {
+        -String modele
+        -String systeme
+        -String couleur = "Noir"
+        +getModele()String
+        +getCouleur()String
+        +getSysteme()String
+    }
+    class SamsungRouge {
+        -String modele
+        -String systeme
+        -String couleur = "Rouge"
+        +getModele()String
+        +getCouleur()String
+        +getSysteme()String
+    }
+    class SamsungNoir {
+        -String modele
+        -String systeme
+        -String couleur = "Noir"
+        +getModele()String
+        +getCouleur()String
+        +getSysteme()String
+    }
+
+
     Telephone <|-- iPhone
     Telephone <|-- Samsung
+    iPhone <|-- iPhoneRouge
+    iPhone <|-- iPhoneNoir
+    Samsung <|-- SamsungRouge
+    Samsung <|-- SamsungNoir
     TelephoneAbstractFactory <.. SamsungFactory
     TelephoneAbstractFactory <.. iPhoneFactory
 ```
