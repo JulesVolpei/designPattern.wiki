@@ -35,8 +35,8 @@ classDiagram
         +getSysteme()
     }
     
-    TelephoneAbstractFactory <|-- SamsungFactory
-    TelephoneAbstractFactory <|-- iPhoneFactory
+    <<interface >> TelephoneAbstractFactory <|-- SamsungFactory
+    <<interface >> TelephoneAbstractFactory <|-- iPhoneFactory
     Telephone: +createTelephone()
     class SamsungFactory{
         +String modele
