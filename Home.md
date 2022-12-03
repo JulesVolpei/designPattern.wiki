@@ -57,8 +57,8 @@ classDiagram
     }
     Telephone <|-- iPhone
     Telephone <|-- Samsung
-    TelephoneAbstractFactory <|-- SamsungFactory
-    TelephoneAbstractFactory <|-- iPhoneFactory
+    TelephoneAbstractFactory <.. SamsungFactory
+    TelephoneAbstractFactory <.. iPhoneFactory
 ```
 
 # Facade
