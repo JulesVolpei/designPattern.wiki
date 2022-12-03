@@ -1,9 +1,12 @@
 # Abstract Factory
 
-### *Le saviez-vous ?*
+### *Qu'est-ce que c'est au juste ?*
 
-Très bonne question, en réalité ça permet principalement de différencier le constructeur de l'objet en lui même.
- On passe par des classes crées pour instancier les objets plutôt que d'instancier les objets avec leur propre contructeur
+Très bonne question, pour commencer, l'abstract factory est une dérivée d'un autre design pattern : La Factory *(ou la fabrique:baguette_bread:)*. Une factory est un design pattern qui va séparer la création d'un objet de sa classe mère ainsi que de son utilisation. L'abstract factory reprend le même principe sauf que cette fois-ci nous allons considérer un **ensemble de de fabrique**. L'abstract factory permet donc plusieurs objets de plusieurs classes mères (là où la factory en permettait que d'instancier plusieurs objets **d'une même classe mère**).
+
+### À quoi ça sert une "Abstract Factory" ?
+
+Le design pattern abstract factory, en plus d'instancier plusieurs objets de plusieurs classes mères, permet de détacher les constructeurs des objets 
 
 
 Le probleme interviens lorsque l'on rajoute des sous classe concrètes : il faut alors modifier notre classe abstraite 
