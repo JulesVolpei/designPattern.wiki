@@ -16,21 +16,23 @@ des classes concrète, afin de définir nos objets.
 
 ```mermaid
 classDiagram
-    Telephone <|-- iPhone
-    Telephone <|-- Samsung
-    Telephone : -String modele
-    Telephone : -String systeme
-    Telephone: +getModele()String
-    Telephone: +getSysteme()String
+    class Telephone {
+        <<abstract>>
+        -String modele
+        -String systeme
+        +getModele()String
+        +getSysteme()String
+        +toString()String
+    }
     class iPhone{
-        +String modele
-        +String systeme
+        -String modele
+        -String systeme
         +getModele()String
         +getSysteme()String
     }
    class Samsung{
-        +String modele
-        +String systeme
+        -String modele
+        -String systeme
         +getModele()String
         +getSysteme()String
     }
@@ -39,24 +41,24 @@ classDiagram
         <<interface>>
     }
 
-    
-    TelephoneAbstractFactory <|-- SamsungFactory
-    TelephoneAbstractFactory <|-- iPhoneFactory
-    Telephone: +toString()String
     class SamsungFactory{
-        +String modele
-        +String systeme
+        -String modele
+        -String systeme
         +createTelephone()Telephone
     }
    class iPhoneFactory{
-        +String modele
-        +String systeme
+        -String modele
+        -String systeme
         +createTelephone()Telephone
     }
     
     class TelephoneFactory{
         +createTelephone(TelephoneAbstractFactory)$Telephone
     }
+    Telephone <|-- iPhone
+    Telephone <|-- Samsung
+    TelephoneAbstractFactory <|-- SamsungFactory
+    TelephoneAbstractFactory <|-- iPhoneFactory
 ```
 
 # Facade
