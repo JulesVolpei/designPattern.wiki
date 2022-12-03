@@ -34,9 +34,14 @@ classDiagram
         +getModume()
         +getSysteme()
     }
+
+    class TelephoneAbstractFactory {
+        <<interface>>
+    }
+
     
-    <<interface >> TelephoneAbstractFactory <|-- SamsungFactory
-    <<interface >> TelephoneAbstractFactory <|-- iPhoneFactory
+    TelephoneAbstractFactory <|-- SamsungFactory
+    TelephoneAbstractFactory <|-- iPhoneFactory
     Telephone: +createTelephone()
     class SamsungFactory{
         +String modele
