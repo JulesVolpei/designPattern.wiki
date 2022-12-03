@@ -7,11 +7,10 @@ Très bonne question, pour commencer, l'abstract factory est une dérivée d'un 
 ### À quoi ça sert une "Abstract Factory" ?
 
 Le design pattern abstract factory, en plus d'instancier plusieurs objets de plusieurs classes mères, permet de détacher les constructeurs des objets ainsi que leurs méthodes d'utilisation. Cela a plusieurs bénéfices, comme faciliter la maintenance et la compréhension de son application.
+Cependant, la fabrique abstraite nécessite un travail supplémentaire lors de la conception de l'application ainsi qu'une maintenance régulière pour chaque classe ajoutée à la fabrique abstraite. En effet, ajouter une classe nous fait donc modifier notre classe abstraite.
+Cela permet aussi d'éviter la redondance dans la programmation. Côté client, ce dernier ne va interagir qu'avec la classe abstraite et non pas avec les objets directement, ce qui va isoler les objets du client.
 
 
-Le probleme interviens lorsque l'on rajoute des sous classe concrètes : il faut alors modifier notre classe abstraite 
-gérant nos sous classes, ce qui peut être (très) long. On ajoute alors une interface qui contient toutes les signatures 
-des classes concrète, afin de définir nos objets.
 
 
 
