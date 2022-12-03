@@ -7,7 +7,7 @@ Ce Wiki regroupe deux explications de Design Pattern :
    * [Façade](https://github.com/JulesVolpei/designPattern/wiki/Fa%C3%A7ade)
 
 
-Réalisé par : [Jules Volpei](https://github.com/JulesVolpei), [Jérémy Gross](https://github.com/JeremyGross13), 
+Réalisé par : [Jules Volpei](https://github.com/JulesVolpei), [Jérémy Gross](https://github.com/JeremyGross13), [Maxime Albertelli](https://github.com/Maxime-Albertelli)
 
 
 
