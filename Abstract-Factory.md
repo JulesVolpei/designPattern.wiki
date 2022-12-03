@@ -172,11 +172,12 @@ public class SamsungNoir extends Samsung{
 }
 ```
 
+Une fois fait, il nous faut créer notre fabrique abstraite pour téléphone qui prendra la forme d'une interface avec deux méthodes : une pour créer un téléphone rouge et l'autre pour créer un téléphone noir.
+
 ```java
 public interface TelephoneAbstractFactory {
-
-    // L'interface ne comporte qu'une méthode qui sera transmise à chacune des usines
-    Telephone createTelephone();
+    Telephone createTelephoneRouge();
+    Telephone createTelephoneNoir();
 }
 ```
 
@@ -193,9 +194,13 @@ public class iPhoneFactory implements TelephoneAbstractFactory{
     }
 
     @Override
-    public Telephone createTelephone() {
-        // Instancie un nouvel AbstractFactory.iPhone
-        return new iPhone(modele, systeme);
+    public Telephone createTelephoneRouge() {
+        return new iPhoneRouge(modele, systeme);
+    }
+
+    @Override
+    public Telephone createTelephoneNoir() {
+        return new iPhoneNoir(modele, systeme);
     }
 }
 ```
@@ -211,20 +216,28 @@ public class SamsungFactory implements TelephoneAbstractFactory {
     }
 
     @Override
-    public Telephone createTelephone() {
-        return new Samsung(modele, systeme);
+    public Telephone createTelephoneRouge() {
+        return new SamsungRouge(modele, systeme);
+    }
+
+    @Override
+    public Telephone createTelephoneNoir() {
+        return new SamsungNoir(modele, systeme);
     }
 }
 ```
 
-Enfin, il nous faut créer une dernière fabrique : une fabrique pour la classe mère avec une méthode static prenant en paramètre un objet d'une classe implémentant notre fabrique abstraite.
+Enfin, il nous faut créer une dernière fabrique : une fabrique pour la classe mère avec une méthode static par méthode visant à créer un objet concret prenant en paramètre un objet d'une classe implémentant notre fabrique abstraite.
 
 ```java
 public class TelephoneFactory {
 
-    public static Telephone createTelephone(TelephoneAbstractFactory factory) {
-        // Appel de la méthode createTelephone() afin de pouvoir créer l'objet à partir de sa factory
-        return factory.createTelephone();
+    public static Telephone createTelephoneRouge(TelephoneAbstractFactory factory) {
+        return factory.createTelephoneRouge();
+    }
+
+    public static Telephone createTelephoneNoir(TelephoneAbstractFactory factory) {
+        return factory.createTelephoneNoir();
     }
 }
 ```
@@ -232,8 +245,8 @@ public class TelephoneFactory {
 Ainsi, la déclaration d'un objet dans notre exemple ressemble à ça : 
 
 ```java
-Telephone telephone1 = TelephoneFactory.createTelephone(new iPhoneFactory("SE", "IOS 16.1"));
-Telephone telephone2 = TelephoneFactory.createTelephone(new SamsungFactory("Galaxy S7", "Android 4.3"));
+Telephone telephoneUn = TelephoneFactory.createTelephoneNoir(new iPhoneFactory("SE", "IOS 16.1"));
+Telephone telephoneDeux = TelephoneFactory.createTelephoneNoir(new SamsungFactory("Galaxy S7", "Android 4.3"));
 ```
 
 Vous trouverez également ci-dessous le diagramme de classe associé à notre exemple.
