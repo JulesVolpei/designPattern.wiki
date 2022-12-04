@@ -106,3 +106,13 @@ public class Serveur {
     }
 }
 ```
+
+L'enum est là uniquement pour rendre l'utilisation de la façade par l'utilisateur plus simple : 
+
+```java
+public enum TypePlat {
+    PATE,
+    PIZZA,
+    BURGER;
+}
+```
