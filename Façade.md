@@ -15,7 +15,7 @@ l’action “faire une cercle” va utiliser différentes méthodes pour abouti
 Autre exemple, dans un restaurant, vous êtes le client et le serveur est la façade faisant le lien entre vous, 
 le client, et la cuisine qui crée votre demande grâce à différentes méthodes.
 
-#### *Exemple de diagramme de classe avec l'exemple  du restaurant : *
+### *Exemple de diagramme de classe avec l'exemple  du restaurant : *
 
 ```mermaid
 classDiagram
