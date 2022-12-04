@@ -84,3 +84,25 @@ public class Pizza {
 }
 ```
 On peut rajouter plusieurs méthode pour  rendre la modélisation plus complexe et donner réellement de l'intérêt à l'utilisation de la façade.
+
+Voici la façade qui va "orchestrer" la création et la modélisation des différents plats selon la demande client : 
+
+```java
+public class Serveur {
+
+    public static String livrerPlat(TypePlat typePlat){
+        switch(typePlat){
+            case PIZZA:
+                Burger burger = new Burger();
+                return burger.NourriturePrete();
+            case BURGER:
+                Pizza pizza = new Pizza();
+                return pizza.NourriturePrete();
+            case PATE:
+                Pate pate = new Pate();
+                return pate.NourriturePrete();
+        }
+        return null;
+    }
+}
+```
