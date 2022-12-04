@@ -65,21 +65,21 @@ Modélisation des différent plats :
 ```java
 public class Burger {
     public String NourriturePrete (){
-        return "Facade.Burger pret";
+        return "Burger pret";
     }
 }
 
 public class Pate {
 
     public String NourriturePrete (){
-        return "pate prete";
+        return "Pate prete";
     }
 }
 
 public class Pizza {
 
     public String NourriturePrete (){
-        return "pizza prete";
+        return "Pizza prete";
     }
 }
 ```
