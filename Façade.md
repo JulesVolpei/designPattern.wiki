@@ -46,7 +46,7 @@ classDiagram
 
 ### *Exemple du restaurant avec une implémentation en java*
 
-Modélisation du client (utilisateur)
+Modélisation du client (utilisateur) : 
 
 ```java
 public class Client {
@@ -57,3 +57,30 @@ public class Client {
     }
 }
 ```
+Comme on peut le voir le client ne fait que demander un certain type de plat sans préciser comment il sera fait.
+C'est la façade qui va s'en occuper.
+
+Modélisation des différent plats : 
+
+```java
+public class Burger {
+    public String NourriturePrete (){
+        return "Facade.Burger pret";
+    }
+}
+
+public class Pate {
+
+    public String NourriturePrete (){
+        return "pate prete";
+    }
+}
+
+public class Pizza {
+
+    public String NourriturePrete (){
+        return "pizza prete";
+    }
+}
+```
+On peut rajouter plusieurs méthode pour  rendre la modélisation plus complexe et donner réellement de l'intérêt à l'utilisation de la façade.
