@@ -354,6 +354,6 @@ classDiagram
     TelephoneAbstractFactory <.. iPhoneFactory
 ```
 
-Source : https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiHkrijy-L7AhVDcKQEHYHsBCkQFnoECBUQAQ&url=https%3A%2F%2Frefactoring.guru%2Ffr%2Fdesign-patterns%2Fabstract-factory&usg=AOvVaw1jp2OkUL-QcWJB4PpMMXSF
+Sources : https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiHkrijy-L7AhVDcKQEHYHsBCkQFnoECBUQAQ&url=https%3A%2F%2Frefactoring.guru%2Ffr%2Fdesign-patterns%2Fabstract-factory&usg=AOvVaw1jp2OkUL-QcWJB4PpMMXSF
 
 https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiHkrijy-L7AhVDcKQEHYHsBCkQFnoECA0QAQ&url=https%3A%2F%2Fwww.codingame.com%2Fplaygrounds%2F36103%2Fdesign-pattern-factory-abstract-factory%2Fdesign-pattern-abstract-factory&usg=AOvVaw2EMgzG5alN7K52MDQbVLv5
